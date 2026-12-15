@@ -1,0 +1,27 @@
+app = "minimal-llm-gateway"
+primary_region = "bom"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8000"
+  DATABASE_PATH = "/app/data/gateway.db"
+  PRIMARY_PROVIDER = "groq"
+  PRIMARY_MODEL = "llama-3.1-8b-instant"
+  FALLBACK_PROVIDER = "mock"
+  FALLBACK_MODEL = "mock-fallback-v1"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/health"

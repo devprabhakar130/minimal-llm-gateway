@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: minimal-llm-gateway
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /app/data/gateway.db
+      - key: PRIMARY_PROVIDER
+        value: groq
+      - key: PRIMARY_MODEL
+        value: llama-3.1-8b-instant
+      - key: FALLBACK_PROVIDER
+        value: mock
+      - key: FALLBACK_MODEL
+        value: mock-fallback-v1
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
