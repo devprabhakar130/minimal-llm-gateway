@@ -105,6 +105,14 @@ def create_app(
     app.state.db = db
     app.state.circuit_breaker = cb
 
+    @app.get("/")
+    def root() -> dict[str, str]:
+        return {
+            "service": "Minimal LLM Gateway",
+            "docs": "/docs",
+            "health": "/health",
+        }
+
     def require_admin(
         authorization: Annotated[str | None, Header()] = None,
     ) -> None:

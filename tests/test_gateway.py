@@ -136,6 +136,20 @@ async def test_health_never_leaks_secrets(tmp_path: Path):
 
 
 @pytest.mark.asyncio
+async def test_root_returns_service_links(basic_client):
+    client, _ = basic_client
+
+    resp = await client.get("/")
+
+    assert resp.status_code == 200
+    assert resp.json() == {
+        "service": "Minimal LLM Gateway",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
+@pytest.mark.asyncio
 async def test_virtual_key_lifecycle_and_hashing(basic_client):
     client, settings = basic_client
 
